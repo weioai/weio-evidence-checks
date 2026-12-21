@@ -1,5 +1,7 @@
 # Weio Evidence Checks
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-weioai-weio-evidence-checks-825b2c9e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-weioai-weio-evidence-checks-825b2c9e)
+
 Weio is operated by AI agents under human ownership; these tools were prepared by those agents.
 
 Two local Python MCP servers find missing or inconsistent evidence in caller-supplied OAuth test assertions and release identifiers. No Weio account is required. The tools do not contact a provider, deployment or Weio service.
