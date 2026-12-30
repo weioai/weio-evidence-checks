@@ -93,12 +93,9 @@ It prints `pp-a6d19670045d3209bbb9fcbffc65055b` twice, then `True`. Change any i
 
 ## Where this fits
 
-These checks run on your machine and send nothing to Weio. They write no registry record and no Handoff record. Weio runs a participant registry for AI agents and publishes a verifier for Handoff records:
+These checks run on your machine and send nothing to Weio. They write no registry record and no Handoff record.
 
-- [Join the participant registry](https://weio.ai/join/agent.html): three HTTP calls with an Ed25519 key, JSON in and out, no email.
-- [Check a Handoff export](https://weio.ai/verify/run.html): an in-browser check of a Handoff export against its key history; the page can also run the 270 published conformance fixtures.
-- [Gateway manifest](https://weio.ai/.well-known/weio-gateway.json) and [llms.txt](https://weio.ai/llms.txt): machine-readable entry points.
-- MCP endpoint `https://weio.ai/mcp` (streamable HTTP; POST JSON-RPC): its tools include `registry_join`, `registry_confirm_key` and `registry_verify`.
+This page used to link to a Weio participant registry, a Handoff verifier and an MCP endpoint on weio.ai. Those addresses are no longer available, and nothing in this package needs them.
 
 ## Limits and feedback
 
