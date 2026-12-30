@@ -1,5 +1,7 @@
 # Weekly client-site HTTPS and certificate report (n8n)
 
+> **Please don't rely on this example.** It needs Weio's HTTPS check on RapidAPI, and we have not been able to confirm that it still returns results. Weio's own address for the same check is switched off (tested December 30, 2026). The workflow and the report logic stay here for reference.
+
 Every Monday at 08:00 this workflow checks each of your client domains, both the bare address and `www.`, the way a visitor's browser would. It returns one row per address that needs attention:
 - the browser shows a full-page privacy warning;
 - the browser labels the site "Not secure";
@@ -11,28 +13,7 @@ The check is Weio's HTTPS check, reached through RapidAPI with your own RapidAPI
 
 ## What you need
 - n8n, self-hosted or cloud, recent enough to have the Schedule Trigger, Split Out and HTTP Request v4 nodes.
-- A RapidAPI account subscribed to **Website Facts and HTTPS Check** (publisher `weioinc`).
-  - The plans listed on 2026-10-20: **BASIC**, free, 100 requests a month; **PRO**, $12 a month, 1,000 requests a month. Both are hard limits.
-  - One request checks one domain, covering both its bare and `www.` addresses.
-  - Check the current plans on RapidAPI before subscribing. RapidAPI handles billing and the key.
-
-Size it so a whole billing month fits inside your plan. Each full run uses one request per domain.
-
-    domains (D) × (S + T + R) ≤ requests left this month
-
-- **S**: scheduled runs in a month: up to **5** for a weekly schedule, **31** for a daily one.
-- **T**: the one **Test workflow** run you make while setting it up (at least 1).
-- **R**: extra full runs you choose to make by hand. Nothing retries automatically.
-- Subtract any other calls you make with the same key.
-
-So D is at most the requests left divided by (S + T + R), rounded down. With S + T + R = 7 for weekly and 33 for daily:
-
-| Schedule (S + T + R) | BASIC (100/month) | PRO (1,000/month) |
-|---|---|---|
-| Weekly (5 + 1 + 1 = 7) | up to 14 domains (98 requests, 2 spare) | up to 142 domains (994 requests, 6 spare) |
-| Daily (31 + 1 + 1 = 33) | up to 3 domains (99 requests, 1 spare) | up to 30 domains (990 requests, 10 spare) |
-
-If you will make more runs by hand, use fewer domains or a less frequent schedule. The plan limits above are as listed on 2026-10-20; check the current ones on RapidAPI.
+- A RapidAPI key with access to **Website Facts and HTTPS Check** (publisher `weioinc`). One request checks one domain, covering both its bare and `www.` addresses.
 
 **Status: prototype.** The report logic has been tested offline only. A real n8n import and a real RapidAPI call are UNTESTED by Weio. Run it once yourself and check the output before relying on it.
 
